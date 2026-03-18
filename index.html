@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>步步高集团数据看板</title>
+    <meta name="description" content="步步高集团数据看板 - 能碳管理、预算管控、设备设施管理等综合数据可视化平台">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-left">
+            <span class="logo">步步高</span>
+            <span class="header-title">步步高集团数据看板</span>
+        </div>
+        <div class="header-right">
+            <input type="text" class="search-input" placeholder="全局搜索项目">
+            <div class="header-divider"></div>
+            <span class="header-icon">🏢</span>
+            <span class="header-text">步步高集团</span>
+            <div class="header-divider"></div>
+            <span class="header-icon">👤</span>
+            <span class="header-text">小张</span>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <!-- Left Panel -->
+        <div class="panel-left">
+            <!-- 能碳管理 -->
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="card-title">能碳管理 <span class="arrow">›</span></h3>
+                    <div class="card-tabs">
+                        <span class="tab">本年数据</span>
+                        <span class="tab active">能耗</span>
+                        <span class="tab">碳排放</span>
+                        <span class="tab">电</span>
+                    </div>
+                </div>
+                <div class="energy-section">
+                    <div class="energy-label">单平米能耗<span class="unit">(kWh/m²)</span></div>
+                    <div class="energy-filters">
+                        <select class="mini-select">
+                            <option>产业地区</option>
+                        </select>
+                        <select class="mini-select">
+                            <option>公区单平米</option>
+                        </select>
+                    </div>
+                    <div class="energy-metrics">
+                        <div class="metric-row">
+                            <span class="metric-label">公区</span>
+                            <span class="metric-value">394.56</span>
+                            <span class="metric-badge red">同比 -2.3%</span>
+                        </div>
+                        <div class="metric-row">
+                            <span class="metric-label">停车场</span>
+                            <span class="metric-value">394.56</span>
+                            <span class="metric-badge red">同比 -11.7%</span>
+                        </div>
+                        <div class="metric-row">
+                            <span class="metric-label">园区</span>
+                            <span class="metric-value">394.56</span>
+                            <span class="metric-badge green">同比 0%</span>
+                        </div>
+                    </div>
+                    <div class="energy-projects">
+                        <div class="project-row">
+                            <span class="dot orange"></span>
+                            <span>怀化中环广场</span>
+                            <span class="project-value">137.45</span>
+                        </div>
+                        <div class="project-row sub-info">
+                            <span class="sub-text">约束值: 428.43 标杆值: 329.46</span>
+                        </div>
+                        <div class="project-row">
+                            <span class="dot orange"></span>
+                            <span>长沙梅溪湖</span>
+                            <span class="project-value">132.78</span>
+                        </div>
+                        <div class="project-row sub-info">
+                            <span></span>
+                            <span class="sub-text">约束值: 428.43 标杆值: 329.46</span>
+                        </div>
+                        <div class="project-row">
+                            <span class="dot orange"></span>
+                            <span>湘潭总部中心</span>
+                            <span class="project-value">116.33</span>
+                        </div>
+                        <div class="project-row sub-info">
+                            <span></span>
+                            <span class="sub-text">约束值: 428.43 标杆值: 329.46</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 预算管控 -->
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="card-title">预算管控 <span class="arrow">›</span></h3>
+                    <div class="card-tabs">
+                        <select class="mini-select">
+                            <option>年</option>
+                        </select>
+                        <span class="tab active">电</span>
+                    </div>
+                </div>
+                <div class="budget-section">
+                    <div class="budget-left">
+                        <div class="budget-chart-container">
+                            <canvas id="budgetChart"></canvas>
+                            <div class="budget-center-text">
+                                <span class="budget-percent">96.0%</span>
+                                <span class="budget-sublabel">预算使用率</span>
+                            </div>
+                        </div>
+                        <div class="budget-info">
+                            <div class="budget-info-row">
+                                <span class="dot-sm orange"></span>
+                                <span>实际能耗</span>
+                                <span class="budget-val">576.00万kWh</span>
+                            </div>
+                            <div class="budget-info-row">
+                                <span class="dot-sm gray"></span>
+                                <span>预算能耗</span>
+                                <span class="budget-val">600.00万kWh</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="budget-right">
+                        <div class="budget-project-list">
+                            <div class="budget-project-item">
+                                <span class="budget-project-name">怀化中环广场</span>
+                                <span class="budget-project-percent">82.4%</span>
+                            </div>
+                            <div class="budget-project-item">
+                                <span class="budget-project-name">长沙梅溪湖</span>
+                                <span class="budget-project-percent">78.1%</span>
+                            </div>
+                            <div class="budget-project-item">
+                                <span class="budget-project-name">湘潭总部中心</span>
+                                <span class="budget-project-percent">71.3%</span>
+                            </div>
+                            <div class="budget-project-item">
+                                <span class="budget-project-name">广场邵阳店</span>
+                                <span class="budget-project-percent">65.8%</span>
+                            </div>
+                            <div class="budget-project-item">
+                                <span class="budget-project-name">湘潭广场店A馆</span>
+                                <span class="budget-project-percent">52.7%</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 安全与消防安全 -->
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="card-title">安全与消防安全 <span class="arrow">›</span></h3>
+                    <span class="refresh-btn">刷新</span>
+                </div>
+                <div class="safety-section">
+                    <div class="safety-top">
+                        <div class="safety-stat">
+                            <div class="safety-stat-label">今日报警</div>
+                            <div class="safety-stat-value">0</div>
+                        </div>
+                        <div class="safety-chart-wrapper">
+                            <div class="safety-chart-title">周周报警趋势</div>
+                            <canvas id="safetyChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="safety-bottom">
+                        <div class="safety-stat">
+                            <div class="safety-stat-label">最新报警</div>
+                            <div class="safety-stat-value">0</div>
+                        </div>
+                        <div class="safety-alerts">
+                            <div class="safety-alert-title">最新报警</div>
+                            <div class="alert-item">
+                                <span class="dot-sm red"></span>
+                                <span>最新报警：湘潭总部中心·烟感传感器故障</span>
+                            </div>
+                            <div class="alert-item">
+                                <span class="dot-sm orange"></span>
+                                <span>最新报警：长沙梅溪湖·烟感传感器故障</span>
+                            </div>
+                            <div class="alert-item">
+                                <span class="dot-sm yellow"></span>
+                                <span>最新报警：岳阳东方红广场店·温控异常</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Center Panel - Map -->
+        <div class="panel-center">
+            <!-- Category Tabs -->
+            <div class="center-tabs">
+                <span class="center-tab highlight">购物中心</span>
+                <span class="center-tab">百货+超市</span>
+                <span class="center-tab">社区商业</span>
+                <span class="center-tab">办公楼</span>
+                <span class="center-tab">物流园</span>
+            </div>
+            <!-- Stats Bar -->
+            <div class="stats-bar">
+                <div class="stat-item">
+                    <div class="stat-icon stat-icon-orange">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" />
+                            <rect x="8" y="2" width="8" height="4" rx="1" ry="1" />
+                            <line x1="9" y1="12" x2="15" y2="12" />
+                            <line x1="9" y1="16" x2="15" y2="16" />
+                        </svg>
+                    </div>
+                    <div class="stat-num">12<span class="stat-unit">(个)</span></div>
+                    <div class="stat-desc">集录项目数</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-icon stat-icon-blue">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M3 21h18" />
+                            <path d="M5 21V7l8-4v18" />
+                            <path d="M19 21V11l-6-4" />
+                            <path d="M9 9v.01" />
+                            <path d="M9 12v.01" />
+                            <path d="M9 15v.01" />
+                        </svg>
+                    </div>
+                    <div class="stat-num">116.3<span class="stat-unit">(万m²)</span></div>
+                    <div class="stat-desc">总建筑面积</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-icon stat-icon-green">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="3" y="3" width="7" height="7" />
+                            <rect x="14" y="3" width="7" height="7" />
+                            <rect x="3" y="14" width="7" height="7" />
+                            <rect x="14" y="14" width="7" height="7" />
+                        </svg>
+                    </div>
+                    <div class="stat-num">116.3<span class="stat-unit">(万m²)</span></div>
+                    <div class="stat-desc">公区面积</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-icon stat-icon-purple">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="1" y="6" width="22" height="12" rx="2" ry="2" />
+                            <path d="M6 12h.01" />
+                            <path d="M18 12h.01" />
+                            <circle cx="12" cy="12" r="2" />
+                        </svg>
+                    </div>
+                    <div class="stat-num">116.3<span class="stat-unit">(万m²)</span></div>
+                    <div class="stat-desc">停车场面积</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-icon stat-icon-cyan">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path
+                                d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4" />
+                        </svg>
+                    </div>
+                    <div class="stat-num">116.3<span class="stat-unit">(万m²)</span></div>
+                    <div class="stat-desc">租赁面积</div>
+                </div>
+            </div>
+            <!-- Map Area -->
+            <div class="map-container">
+                <img src="map.png" alt="湖南省地图" class="map-image">
+
+                <!-- City Callouts - 6 projects -->
+                <div class="callout" style="top: 4%; right: 3%;">
+                    <div class="callout-title">岳阳: 东方红广场店</div>
+                    <div class="callout-content">
+                        <div class="callout-row"><span class="callout-label">客流</span><span
+                                class="callout-value">6,200</span></div>
+                        <div class="callout-row"><span class="callout-label">能耗</span><span
+                                class="callout-value">95<span class="callout-unit">MWh</span></span></div>
+                    </div>
+                </div>
+                <div class="callout" style="top: 22%; right: 5%;">
+                    <div class="callout-title">长沙: 梅溪湖店</div>
+                    <div class="callout-content">
+                        <div class="callout-row"><span class="callout-label">客流</span><span
+                                class="callout-value">12,300</span></div>
+                        <div class="callout-row"><span class="callout-label">能耗</span><span
+                                class="callout-value">210<span class="callout-unit">MWh</span></span></div>
+                    </div>
+                </div>
+                <div class="callout" style="top: 40%; right: 3%;">
+                    <div class="callout-title">湘潭: 总部中心</div>
+                    <div class="callout-content">
+                        <div class="callout-row"><span class="callout-label">人员</span><span
+                                class="callout-value">5,100</span></div>
+                        <div class="callout-row"><span class="callout-label">设备</span><span
+                                class="callout-value">31,500</span></div>
+                        <div class="callout-row"><span class="callout-label">能耗</span><span
+                                class="callout-value">180<span class="callout-unit">MWh</span></span></div>
+                    </div>
+                </div>
+                <div class="callout" style="top: 60%; right: 5%;">
+                    <div class="callout-title">湘潭: 广场店A馆</div>
+                    <div class="callout-content">
+                        <div class="callout-row"><span class="callout-label">客流</span><span
+                                class="callout-value">7,800</span></div>
+                        <div class="callout-row"><span class="callout-label">能耗</span><span
+                                class="callout-value">120<span class="callout-unit">MWh</span></span></div>
+                    </div>
+                </div>
+                <div class="callout" style="top: 42%; left: 3%;">
+                    <div class="callout-title">怀化: 中环广场</div>
+                    <div class="callout-content">
+                        <div class="callout-row"><span class="callout-label">客流</span><span
+                                class="callout-value">8,700</span></div>
+                        <div class="callout-row"><span class="callout-label">能耗</span><span
+                                class="callout-value">140<span class="callout-unit">MWh</span></span></div>
+                    </div>
+                </div>
+                <div class="callout" style="bottom: 14%; left: 16%;">
+                    <div class="callout-title">邵阳: 广场邵阳店</div>
+                    <div class="callout-content">
+                        <div class="callout-row"><span class="callout-label">客流</span><span
+                                class="callout-value">5,300</span></div>
+                        <div class="callout-row"><span class="callout-label">能耗</span><span
+                                class="callout-value">85<span class="callout-unit">MWh</span></span></div>
+                    </div>
+                </div>
+                <!-- Compass -->
+                <div class="compass">◇</div>
+            </div>
+        </div>
+
+        <!-- Right Panel -->
+        <div class="panel-right">
+            <!-- 设备设施管理 -->
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="card-title">设备设施管理 <span class="arrow">›</span></h3>
+                    <span class="card-period">本月数据</span>
+                </div>
+                <div class="device-section">
+                    <div class="device-stats">
+                        <div class="device-stat-item">
+                            <div class="device-stat-label">设备总数</div>
+                            <div class="device-stat-value">1000<span class="device-unit">个</span></div>
+                        </div>
+                        <div class="device-stat-item">
+                            <div class="device-stat-label">故障事件数</div>
+                            <div class="device-stat-value">83<span class="device-unit">个</span></div>
+                        </div>
+                        <div class="device-stat-item">
+                            <div class="device-stat-label">完结率</div>
+                            <div class="device-stat-value">10.2%</div>
+                        </div>
+                        <div class="device-stat-item">
+                            <div class="device-stat-label">健康率</div>
+                            <div class="device-stat-value">80.8%</div>
+                        </div>
+                        <div class="device-stat-item">
+                            <div class="device-stat-label">自动化率</div>
+                            <div class="device-stat-value">20.3%</div>
+                        </div>
+                    </div>
+                    <div class="device-chart-header">
+                        <span class="device-chart-title">设备总数:</span>
+                        <select class="mini-select">
+                            <option>设备总数</option>
+                        </select>
+                    </div>
+                    <div class="device-chart-container">
+                        <canvas id="deviceChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 维修改造费用 -->
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="card-title">维修改造费用</h3>
+                </div>
+                <div class="repair-section">
+                    <table class="repair-table">
+                        <thead>
+                            <tr>
+                                <th></th>
+                                <th>项目名称</th>
+                                <th>实际(万元)</th>
+                                <th>预算(万元)</th>
+                                <th>占比(%)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>1</td>
+                                <td>怀化中环广场</td>
+                                <td>¥520,000</td>
+                                <td>¥9.5</td>
+                                <td>2.0</td>
+                            </tr>
+                            <tr>
+                                <td>2</td>
+                                <td>长沙梅溪湖</td>
+                                <td>¥520,000</td>
+                                <td>¥9.3</td>
+                                <td>2.0</td>
+                            </tr>
+                            <tr>
+                                <td>3</td>
+                                <td>湘潭总部中心</td>
+                                <td>¥520,000</td>
+                                <td>¥7.0</td>
+                                <td>2.0</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <div class="repair-chart-header">
+                        <span>年维修计划费用对比 (万元)</span>
+                        <div class="repair-legend">
+                            <span class="legend-item"><span class="dot-sm blue"></span>预算(万元)</span>
+                            <span class="legend-item"><span class="dot-sm orange"></span>实际(万元)</span>
+                        </div>
+                    </div>
+                    <div class="repair-chart-container">
+                        <canvas id="repairChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 环境品质 -->
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="card-title">环境品质 <span class="arrow">›</span></h3>
+                </div>
+                <div class="env-section">
+                    <div class="env-top">
+                        <div class="env-label">温度满足率</div>
+                        <div class="env-legend">
+                            <span class="legend-item"><span class="dot-sm blue"></span>满足率</span>
+                            <span class="legend-item"><span class="dot-sm light-blue"></span>满足度</span>
+                        </div>
+                    </div>
+                    <div class="env-content">
+                        <div class="env-donut-container">
+                            <canvas id="envDonutChart"></canvas>
+                            <div class="env-donut-center">
+                                <div class="env-donut-label">满分/公司</div>
+                                <div class="env-donut-value">68.7%</div>
+                            </div>
+                        </div>
+                        <div class="env-legend-items">
+                            <div class="env-legend-row"><span class="dot-sm" style="background:#4e7cff"></span>达标率</div>
+                            <div class="env-legend-row"><span class="dot-sm" style="background:#f5a623"></span>温度率</div>
+                        </div>
+                    </div>
+                    <div class="env-bar-container">
+                        <canvas id="envBarChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="charts.js"></script>
+</body>
+
+</html>
